@@ -1,6 +1,6 @@
 # Developer preview announcement
 
-Agent Skills Store is open for contributors. Search agent instructions by task, check their pinned source and try a dry run before installing. Start with the eight original engineering skills or review a community entry. We welcome reproducible discovery reports that include your client version and operating system.
+Agent Skills Store is open for contributors. Search agent instructions by task, check their pinned source and try a dry run before installing. Start with the 29 original engineering skills or review a community entry. We welcome reproducible discovery reports that include your client version and operating system.
 
 [Explore the repository](https://github.com/ANSH-JAIN-0210/agent-skills-store)
 

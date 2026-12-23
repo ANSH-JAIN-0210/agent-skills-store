@@ -1,5 +1,5 @@
 # Python 3.11+
-Run pip install ./packages/python from the repository. With pnpm api running, use the following.
+Run pip install ./packages/python from the repository. Discovery uses the public registry by default. Pass registry_url to override it.
 
 ```python
 from agentstore import AgentStore

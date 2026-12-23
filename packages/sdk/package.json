@@ -1,12 +1,13 @@
 {
-  "name": "@agentstore/sdk",
-  "version": "0.1.0",
+  "name": "@ansh-jain/agentstore-sdk",
+  "version": "0.2.0",
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "files": [
-    "dist","NOTICE.md"
+    "dist",
+    "NOTICE.md"
   ],
   "scripts": {
     "build": "tsup index.ts browser.ts --dts --format esm --target node24 --clean"
@@ -25,5 +26,16 @@
   "dependencies": {
     "yaml": "^2",
     "zod": "^4"
+  },
+  "description": "Discover, inspect and install pinned agent skills from Node or browse the registry from a browser",
+  "license": "MIT",
+  "homepage": "https://agent-skills-store.onrender.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ANSH-JAIN-0210/agent-skills-store.git",
+    "directory": "packages/sdk"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

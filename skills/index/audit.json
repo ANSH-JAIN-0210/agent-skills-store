@@ -11,7 +11,7 @@
   "textScanned": 1557,
   "licenseReviewed": 0,
   "executionTested": 0,
-  "brokenLinks": null,
+  "brokenLinks": 0,
   "external": {
     "accepted": 1528,
     "excluded": 2240,
@@ -40,5 +40,12 @@
     "https://github.com/sympy/sympy/blob/master/LICENSE": 1,
     "Unknown": 1,
     "CC-BY-NC-SA-4.0": 1
+  },
+  "liveHashesMatched": 1557,
+  "licenseTriage": {
+    "adjacent notice matches": 673,
+    "repository notice matches": 519,
+    "manual review": 336,
+    "original": 29
   }
 }

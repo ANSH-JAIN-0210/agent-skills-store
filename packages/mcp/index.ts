@@ -3,7 +3,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { categories, get, search } from "../registry";
 import { slug, scan, validate } from "../core";
-const server = new McpServer({ name: "agentstore", version: "0.1.0" });
+const server = new McpServer({ name: "agentstore", version: "0.2.0" });
 const reply = (v: unknown) => ({
   content: [{ type: "text" as const, text: JSON.stringify(v) }],
 });

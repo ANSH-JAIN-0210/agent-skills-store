@@ -42,6 +42,9 @@ async function check() {
 await Promise.all(Array.from({ length: 4 }, check));
 const result = {
   at: new Date().toISOString(),
+  catalogSHA256: createHash("sha256")
+    .update(await readFile("skills/index/catalog.json"))
+    .digest("hex"),
   matched: done.length,
   failed,
   unchecked: rows.length,

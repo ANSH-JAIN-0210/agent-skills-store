@@ -1,12 +1,13 @@
 {
-  "name": "@agentstore/mcp-server",
-  "version": "0.1.0",
+  "name": "@ansh-jain/agentstore-mcp-server",
+  "version": "0.2.0",
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "files": [
-    "dist","NOTICE.md"
+    "dist",
+    "NOTICE.md"
   ],
   "scripts": {
     "build": "tsup index.ts --format esm --target node24 --clean"
@@ -18,5 +19,16 @@
     "yaml": "^2",
     "zod": "^4",
     "@modelcontextprotocol/sdk": "^1"
+  },
+  "description": "Read-only stdio MCP server for discovering and inspecting agent skills",
+  "license": "MIT",
+  "homepage": "https://agent-skills-store.onrender.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ANSH-JAIN-0210/agent-skills-store.git",
+    "directory": "packages/mcp"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

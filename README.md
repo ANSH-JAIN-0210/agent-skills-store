@@ -2,7 +2,9 @@
 
 An open-source skill registry for AI agents. Search instructions, inspect pinned sources and preview what an installation will change.
 
-**Developer preview.** The [snapshot](skills/index/audit.json) contains 1,536 unique IDs, including eight originals. Every entry passed metadata, content and heuristic text checks. Agent execution and per-entry license reviews are pending. See [implementation status](docs/IMPLEMENTATION_STATUS.md), [attribution](NOTICE.md) and [security guidance](SECURITY.md).
+[Live marketplace](https://agent-skills-store.onrender.com/) · [Docs](https://agent-skills-store.onrender.com/docs/) · [Public API](https://agent-skills-store.onrender.com/v1/categories) · [Downloads](https://github.com/ANSH-JAIN-0210/agent-skills-store/releases/tag/v0.2.0)
+
+**Developer preview.** The [snapshot](skills/index/audit.json) contains 1,557 unique IDs, including 29 originals. Every entry passed metadata, content and heuristic text checks. Agent execution and per-entry license reviews are pending. See [implementation status](docs/IMPLEMENTATION_STATUS.md), [attribution](NOTICE.md) and [security guidance](SECURITY.md).
 
 ## Try it locally
 
@@ -27,7 +29,7 @@ pnpm cli add react-performance --agent codex --project --dry-run
 pnpm cli add github:Jeffallan/claude-skills/plugin/skills/react-expert --ref 2a775921812cc1621a104c29adc2a72d0d243b9d --dry-run
 ```
 
-Use **node /absolute/path/to/packages/cli/dist/index.js** in place of pnpm cli from another project. Installation defaults to the current folder. Remove --dry-run after reviewing the source, license, additional required files and target directory. Confirm when prompted. The CLI writes only SKILL.md. Files referenced by the skill may be essential. No shell commands in a skill are run.
+Use **node /absolute/path/to/packages/cli/dist/index.js** in place of pnpm cli from another project. Installation defaults to the current folder. Remove --dry-run after reviewing the source, license, additional required files and target directory. Confirm when prompted. The default install copies SKILL.md. Add --bundle --dry-run to inspect supporting files and their hashes. The bundle permits up to 64 additional files totaling 5 MB under approved paths. Unsupported extensions, links, unsafe paths and oversized downloads fail closed. No shell commands in a skill are run.
 
 | Task | CLI arguments |
 | --- | --- |
@@ -41,16 +43,23 @@ Use a single agent and scope per lock. Export outputs JSON. Update uses the curr
 
 ## Use from code
 
-Package names are provisional. Use local tarballs until ownership and publishing are verified. Run pnpm pack inside packages/sdk, then install the resulting .tgz with npm install in a consumer project. ESM only. CommonJS consumers can use dynamic import.
+Install the tested archives from GitHub Releases. The unscoped npm name agentstore belongs to a different project. For the CLI use the following command.
+
+```sh
+npm install -g https://github.com/ANSH-JAIN-0210/agent-skills-store/releases/download/v0.2.0/ansh-jain-agentstore-cli-0.2.0.tgz
+agentstore search docker
+```
+
+ Run pnpm pack inside packages/sdk, then install the resulting .tgz with npm install in a consumer project. ESM only. CommonJS consumers can use dynamic import.
 
 ```ts
-import { AgentStore } from "@agentstore/sdk"
-const store = new AgentStore({ registryUrl: "http://127.0.0.1:4100" })
+import { AgentStore } from "@ansh-jain/agentstore-sdk"
+const store = new AgentStore()
 console.log(await store.skills.search({query:"docker",limit:10}))
 console.log(await store.installer.plan({skill:"docker-debugging",agent:"codex"}))
 ```
 
-Use Reader from @agentstore/sdk/browser for read-only access. A custom URL affects discovery only. Installation always uses the CLI or SDK snapshot. The [Python client](packages/python) offers discovery and optional local CLI delegation.
+Use Reader from @ansh-jain/agentstore-sdk/browser for read-only access. A custom URL affects discovery only. Installation always uses the CLI or SDK snapshot. The [Python client](packages/python) offers discovery and optional local CLI delegation.
 
 HTTP GET endpoints under /v1 include /skills, /skills/:id, /skills/:id/versions and /categories. Search accepts query, category, limit (1–100) and offset. Versions returns the indexed revision only. /health includes an aggregate process request counter. LOG=1 enables Fastify logs. Avoid collecting sensitive query strings.
 
@@ -70,6 +79,6 @@ pnpm exec playwright test
 pnpm exec tsx scripts/benchmark.ts
 ```
 
-Run pnpm ingest from a full Git checkout to rebuild from pinned repositories. This downloads Git objects to .sources and requires the Node dependencies. Run python scripts/check-links.py 10 to sample the first ten sources, or omit the count to check all. The [architecture](docs/ARCHITECTURE.md), [matrix](docs/COMPATIBILITY.md), [operations](docs/OPERATIONS.md) and [roadmap](docs/ROADMAP.md) describe boundaries and release gates.
+Run pnpm ingest from a full Git checkout to rebuild from pinned repositories. This downloads Git objects to .sources and requires the Node dependencies. Run node scripts/links.mjs to regenerate the live link report and python scripts/rights.py to triage declared licenses against pinned notices. Run python scripts/check-links.py 10 to sample the first ten sources, or omit the count to check all. The [architecture](docs/ARCHITECTURE.md), [matrix](docs/COMPATIBILITY.md), [operations](docs/OPERATIONS.md) and [roadmap](docs/ROADMAP.md) describe boundaries and release gates.
 
 ![Marketplace preview](docs/preview.png)

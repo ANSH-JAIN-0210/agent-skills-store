@@ -1,10 +1,10 @@
-# @agentstore/sdk
+# @ansh-jain/agentstore-sdk
 
-Unpublished ESM candidate for Node 24. Build in the workspace using pnpm build. Tests live in ../../tests.
+ESM package for Node 24. Build in the workspace using pnpm build. Tests live in ../../tests.
 
 ```
-import { AgentStore } from '@agentstore/sdk'
+import { AgentStore } from '@ansh-jain/agentstore-sdk'
 console.log(await new AgentStore().skills.search({query: 'react'}))
 ```
 
-Use Reader from @agentstore/sdk/browser for discovery only. Default HTTP service runs at localhost:4100. Installation uses the bundled snapshot regardless of registryUrl. Pass confirm:true only after reviewing source.
+Use Reader from @ansh-jain/agentstore-sdk/browser for discovery only. Discovery defaults to https://agent-skills-store.onrender.com. Installation uses the bundled snapshot regardless of registryUrl. Pass confirm:true only after reviewing source.

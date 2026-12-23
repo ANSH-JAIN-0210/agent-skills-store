@@ -3,6 +3,20 @@ export default function Docs() {
     <article>
       <h1>Install a skill</h1>
       <p>
+        Download version 0.2.0 from{" "}
+        <a href="https://github.com/ANSH-JAIN-0210/agent-skills-store/releases/tag/v0.2.0">
+          GitHub Releases
+        </a>
+        . Check SHA256SUMS before installing. The unscoped npm package named
+        agentstore belongs to a different project.
+      </p>
+      <pre>
+        {
+          "npm install -g ./ansh-jain-agentstore-cli-0.2.0.tgz\nagentstore add react-performance --dry-run"
+        }
+      </pre>
+      <h2>Build from source</h2>
+      <p>
         Use Node 24 and pnpm 11. From a clean checkout of the{" "}
         <a href="https://github.com/ANSH-JAIN-0210/agent-skills-store">
           repository
@@ -11,7 +25,7 @@ export default function Docs() {
       </p>
       <pre>
         {
-          "pnpm install --frozen-lockfile\npnpm --filter @agentstore/cli build\nnode /path/to/packages/cli/dist/index.js add react-performance --dry-run"
+          "pnpm install --frozen-lockfile\npnpm --filter @ansh-jain/agentstore-cli build\nnode /path/to/packages/cli/dist/index.js add react-performance --dry-run"
         }
       </pre>
       <h2>Review before applying</h2>
@@ -24,6 +38,11 @@ export default function Docs() {
         are copied without execution.
       </p>
       <h2>Discover through HTTP</h2>
+      <p>
+        Try <a href="/v1/skills?query=docker">public search</a> or inspect the{" "}
+        <a href="/v1/snapshots/latest">latest snapshot digest</a>. For local
+        development, run the API separately.
+      </p>
       <pre>
         {
           'pnpm api\n# In another terminal\ncurl "http://127.0.0.1:4100/v1/skills?query=react&limit=5"'

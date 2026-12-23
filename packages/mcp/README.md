@@ -1,6 +1,6 @@
-# @agentstore/mcp-server
+# @ansh-jain/agentstore-mcp-server
 
-Unpublished ESM candidate for Node 24. Build in the workspace using pnpm build. Tests live in ../../tests.
+ESM package for Node 24. Build in the workspace using pnpm build. Tests live in ../../tests.
 
 ```
 agentstore-mcp
