@@ -7,3 +7,6 @@
 .sources
 test-results
 .agentstore
+apps/web/out
+packages/python/build
+**/__pycache__

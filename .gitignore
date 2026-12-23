@@ -14,3 +14,4 @@ test-results/
 *.tsbuildinfo
 next-env.d.ts
 packages/python/build/
+apps/web/out/

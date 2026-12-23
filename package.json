@@ -16,28 +16,29 @@
     "format": "prettier --write \"**/*.{tsx,ts,mjs}\""
   },
   "dependencies": {
-    "fastify": "^5",
+    "@fastify/helmet": "^13.2.1",
     "@fastify/rate-limit": "^10",
-    "yaml": "^2",
-    "zod": "^4",
     "@modelcontextprotocol/sdk": "^1",
-    "commander": "^14",
     "bullmq": "^5",
-    "meilisearch": "^0.55",
+    "commander": "^14",
     "drizzle-orm": "^0.45",
+    "fastify": "^5",
+    "fflate": "^0.8",
+    "meilisearch": "^0.55",
     "postgres": "^3",
-    "fflate": "^0.8"
+    "yaml": "^2",
+    "zod": "^4"
   },
   "devDependencies": {
-    "typescript": "^5.9",
+    "@playwright/test": "^1",
+    "@types/node": "^24",
+    "eslint": "^9",
+    "prettier": "^3",
+    "tsup": "^8",
     "tsx": "^4",
     "turbo": "^2",
-    "vitest": "^4",
-    "@types/node": "^24",
-    "@playwright/test": "^1",
-    "prettier": "^3",
-    "eslint": "^9",
+    "typescript": "^5.9",
     "typescript-eslint": "^8",
-    "tsup": "^8"
+    "vitest": "^4"
   }
 }

@@ -3,7 +3,8 @@ export default defineConfig({
   testDir: "e2e",
   use: { baseURL: "http://127.0.0.1:3377" },
   webServer: {
-    command: "pnpm --filter web start -p 3377",
+    env: { PORT: "3377" },
+    command: "node --import tsx apps/api/public.ts",
     url: "http://127.0.0.1:3377",
     timeout: 60000,
   },

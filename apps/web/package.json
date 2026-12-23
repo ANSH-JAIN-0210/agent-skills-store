@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "start": "next start"
+    "start": "cd ../.. && node --import tsx apps/api/public.ts"
   },
   "dependencies": {
     "next": "^16",

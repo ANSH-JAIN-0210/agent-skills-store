@@ -121,3 +121,14 @@ it("negotiates MCP stdio and invokes tools", async () => {
     await c.close();
   }
 }, 20000);
+it("limits repeated API calls without blocking health", async () => {
+  const api = createApi();
+  try {
+    for (let i = 0; i < 100; i++)
+      expect((await api.inject("/v1/categories")).statusCode).toBe(200);
+    expect((await api.inject("/v1/categories")).statusCode).toBe(429);
+    expect((await api.inject("/health")).statusCode).toBe(200);
+  } finally {
+    await api.close();
+  }
+});

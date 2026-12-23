@@ -1,43 +1,66 @@
+import helmet from "@fastify/helmet";
 import Fastify from "fastify";
 import rateLimit from "@fastify/rate-limit";
 import { z } from "zod";
 import { categories, search, catalog } from "../../packages/registry";
 import { pathToFileURL } from "node:url";
 export function createApi() {
-  const api = Fastify({ bodyLimit: 8192, logger: process.env.LOG === "1" });
+  const api = Fastify({
+    trustProxy: process.env.RENDER === "true" ? 1 : false,
+    bodyLimit: 8192,
+    logger: process.env.LOG === "1",
+  });
+  api.register(helmet, {
+    contentSecurityPolicy: {
+      directives: {
+        scriptSrc: ["'self'", "'unsafe-inline'"],
+        objectSrc: ["'none'"],
+        frameAncestors: ["'none'"],
+        upgradeInsecureRequests: null,
+      },
+    },
+  });
   api.register(rateLimit, { max: 100, timeWindow: "1 minute" });
   let requests = 0;
   api.addHook("onRequest", async (_, reply) => {
+    if (_.url.startsWith("/v1/"))
+      reply
+        .header("access-control-allow-origin", "*")
+        .header("access-control-expose-headers", "x-registry-version")
+        .header("cross-origin-resource-policy", "cross-origin");
     requests++;
     reply.header("x-registry-version", "1");
   });
-  api.get("/health", async () => ({
+  api.get("/health", { config: { rateLimit: false } }, async () => ({
     ok: true,
+    revision: process.env.RENDER_GIT_COMMIT ?? "local",
     skills: catalog.length,
     requests,
   }));
-  api.get("/v1/categories", async () => categories);
-  api.get("/v1/skills", async (req, res) => {
-    const q = z
-      .object({
-        query: z.string().max(128).optional(),
-        category: z.string().max(80).optional(),
-        limit: z.coerce.number().int().min(1).max(100).optional(),
-        offset: z.coerce.number().int().nonnegative().optional(),
-      })
-      .safeParse(req.query);
-    if (!q.success) return res.code(400).send({ error: "Invalid query" });
-    return search(q.data);
+  api.register(async (api) => {
+    api.get("/v1/categories", async () => categories);
+    api.get("/v1/skills", async (req, res) => {
+      const q = z
+        .object({
+          query: z.string().max(128).optional(),
+          category: z.string().max(80).optional(),
+          limit: z.coerce.number().int().min(1).max(100).optional(),
+          offset: z.coerce.number().int().nonnegative().optional(),
+        })
+        .safeParse(req.query);
+      if (!q.success) return res.code(400).send({ error: "Invalid query" });
+      return search(q.data);
+    });
+    for (const suffix of ["", "/versions"])
+      api.get<{ Params: { id: string } }>(
+        "/v1/skills/:id" + suffix,
+        async (req, res) => {
+          const row = catalog.find((x) => x.id === req.params.id);
+          if (!row) return res.code(404).send({ error: "Unknown skill" });
+          return suffix ? [row.version] : row;
+        },
+      );
   });
-  for (const suffix of ["", "/versions"])
-    api.get<{ Params: { id: string } }>(
-      "/v1/skills/:id" + suffix,
-      async (req, res) => {
-        const row = catalog.find((x) => x.id === req.params.id);
-        if (!row) return res.code(404).send({ error: "Unknown skill" });
-        return suffix ? [row.version] : row;
-      },
-    );
   return api;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
