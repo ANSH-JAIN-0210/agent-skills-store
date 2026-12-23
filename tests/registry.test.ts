@@ -12,7 +12,7 @@ import {
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { createApi } from "../apps/api/server";
-import { AgentStore, transact, installed } from "../packages/sdk";
+import { AgentStore, transact, installed } from "../packages/sdk/index";
 import { catalog } from "../packages/registry";
 import { paths, validate, scan, slug } from "../packages/core";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";

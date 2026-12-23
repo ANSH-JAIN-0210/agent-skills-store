@@ -235,8 +235,8 @@ export default function Store({ rows }: { rows: Row[] }) {
                     <code>SHA-256 {x.sha256}</code>
                     <p>
                       Text screened only. Review the source and license first.
-                      The CLI installs SKILL.md alone. Agent behavior is
-                      untested.
+                      Use --bundle to include supporting files. Agent behavior
+                      is untested.
                     </p>
                     <div className="command">
                       <Terminal size={18} />
@@ -252,7 +252,8 @@ export default function Store({ rows }: { rows: Row[] }) {
                       </button>
                     </div>
                     <a href={x.source}>View source ↗</a> ·{" "}
-                    <a href="/docs">Installation guide</a>
+                    <a href={"/skills/" + x.id}>Permalink</a> ·{" "}
+                    <a href="/docs/">Installation guide</a>
                   </Dialog.Content>
                 </Dialog.Portal>
               </Dialog.Root>

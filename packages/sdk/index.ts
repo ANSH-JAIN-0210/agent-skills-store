@@ -1,3 +1,10 @@
+import {
+  bundle,
+  manifest,
+  verifyDirectory,
+  type Manifest,
+  type Bundle,
+} from "./bundle";
 export * from "./browser";
 import { Reader } from "./browser";
 import { get } from "../registry";
@@ -27,6 +34,7 @@ export type Target = {
   root?: string;
   offline?: boolean;
   ref?: string;
+  bundle?: boolean;
 };
 type Request = Target & { skill: string; confirm?: boolean };
 const record = z.object({
@@ -35,6 +43,7 @@ const record = z.object({
   sha256: z.string().regex(/^[a-f0-9]{64}$/),
   commit: z.string().nullable(),
   dependencies: z.array(slug),
+  files: manifest.optional(),
 });
 type Entry = z.infer<typeof record>;
 function context(o: Target) {
@@ -131,19 +140,39 @@ async function github(spec: string, ref: string) {
 }
 export async function transact(
   o: Target,
-  requests: { skill: string; sha256?: string; ref?: string }[],
+  requests: {
+    files?: Manifest;
+    skill: string;
+    sha256?: string;
+    ref?: string;
+  }[],
   confirm = false,
   remove?: string,
 ) {
   const { dir, state, lock, records } = context(o);
   const before = JSON.stringify(records);
-  const plan = new Map<string, { entry: Entry; bytes: Buffer }>();
+  const plan = new Map<
+    string,
+    { entry: Entry; bytes: Buffer; extra: Bundle }
+  >();
   const active = new Set<string>();
-  async function visit(source: string, expected?: string, ref?: string) {
+  async function visit(
+    source: string,
+    expected?: string,
+    ref?: string,
+    pinned?: Manifest,
+  ) {
     if (plan.get(source)?.entry.source === source && !expected) return;
     if (active.has(source)) throw Error("Dependency cycle");
     active.add(source);
     const custom = source.startsWith("github:");
+    if (
+      custom &&
+      !/^github:[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(?:\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)*$/.test(
+        source,
+      )
+    )
+      throw Error("Unsafe GitHub path");
     const row = custom ? undefined : get(slug.parse(source));
     if (row && expected && expected !== row.sha256)
       throw Error("Integrity mismatch with current snapshot");
@@ -183,13 +212,47 @@ export async function transact(
     if (plan.has(id) && plan.get(id)!.entry.sha256 !== sha256)
       throw Error("Conflicting versions");
     for (const dep of meta.dependencies) await visit(dep);
+    const prior = records.find((r) => r.id === id);
+    const extrasEnabled =
+      o.bundle || pinned !== undefined || prior?.files !== undefined;
+    const [owner, repo, ...parts] = source.slice(7).split("/");
+    const link =
+      row?.source ??
+      "https://github.com/" +
+        [owner, repo, "blob", commit, ...parts, "SKILL.md"].join("/");
+    const previous =
+      prior?.source === source && prior.commit === commit
+        ? prior.files
+        : undefined;
+    const extra: Bundle =
+      extrasEnabled && !row?.original
+        ? await bundle(
+            link,
+            download,
+            state,
+            safe,
+            !!o.offline,
+            pinned ?? previous,
+          )
+        : new Map();
+    const files = extrasEnabled
+      ? [...extra].map(([path, data]) => ({ path, sha256: hash(data) }))
+      : undefined;
     plan.set(id, {
-      entry: { id, source, sha256, commit, dependencies: meta.dependencies },
+      extra,
+      entry: {
+        id,
+        source,
+        sha256,
+        commit,
+        files,
+        dependencies: meta.dependencies,
+      },
       bytes,
     });
     active.delete(source);
   }
-  for (const r of requests) await visit(r.skill, r.sha256, r.ref);
+  for (const r of requests) await visit(r.skill, r.sha256, r.ref, r.files);
   if (remove) {
     slug.parse(remove);
     if (
@@ -208,7 +271,9 @@ export async function transact(
     dir,
     changes,
     remove,
-    scope: "SKILL.md only. Review upstream references and scripts separately.",
+    scope: changes.some((x) => x.files)
+      ? "Review all listed files. Scripts are not executed."
+      : "SKILL.md only. Use --bundle for additional files.",
   };
   if (!confirm) return result;
   fs.mkdirSync(state, { recursive: true });
@@ -226,11 +291,7 @@ export async function transact(
       if (old) {
         if (item && old.source !== item.entry.source)
           throw Error("Source conflict");
-        if (
-          fs.readdirSync(dest).length !== 1 ||
-          hash(fs.readFileSync(safe(file(dest)))) !== old.sha256
-        )
-          throw Error("Local changes: " + id);
+        verifyDirectory(dest, old.sha256, old.files);
         const backup = join(mutex, id);
         fs.renameSync(dest, backup);
         undo.push(() => fs.renameSync(backup, dest));
@@ -239,8 +300,15 @@ export async function transact(
         fs.mkdirSync(dest);
         undo.push(() => fs.rmSync(dest, { recursive: true }));
         fs.writeFileSync(file(dest), item.bytes, { flag: "wx" });
-        if (hash(fs.readFileSync(file(dest))) !== item.entry.sha256)
-          throw Error("Verification failed");
+        for (const [name, data] of item.extra) {
+          const path = safe(join(dest, name));
+          fs.mkdirSync(join(path, ".."), { recursive: true });
+          fs.writeFileSync(path, data, { flag: "wx", mode: 0o644 });
+          const stored = safe(join(state, hash(data)));
+          if (!fs.existsSync(stored))
+            fs.writeFileSync(stored, data, { flag: "wx" });
+        }
+        verifyDirectory(dest, item.entry.sha256, item.entry.files);
         const cached = safe(join(state, item.entry.sha256));
         if (!fs.existsSync(cached))
           fs.writeFileSync(cached, item.bytes, { flag: "wx" });

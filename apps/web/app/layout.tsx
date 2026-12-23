@@ -5,6 +5,7 @@ export const metadata = {
   description:
     "Search reusable agent skills, inspect provenance and preview local installs.",
   openGraph: {
+    images: ["https://agent-skills-store.onrender.com/preview.png"],
     title: "Agent Skills Store",
     description: "Discover open agent skills with pinned sources.",
   },

@@ -1,3 +1,4 @@
+import { pages } from "./pages";
 import helmet from "@fastify/helmet";
 import Fastify from "fastify";
 import rateLimit from "@fastify/rate-limit";
@@ -6,7 +7,10 @@ import { categories, search, catalog } from "../../packages/registry";
 import { pathToFileURL } from "node:url";
 export function createApi() {
   const api = Fastify({
-    trustProxy: process.env.RENDER === "true" ? 1 : false,
+    trustProxy:
+      process.env.RENDER === "true"
+        ? (_ip: string, hop: number) => hop === 0
+        : false,
     bodyLimit: 8192,
     logger: process.env.LOG === "1",
   });
@@ -38,6 +42,7 @@ export function createApi() {
     requests,
   }));
   api.register(async (api) => {
+    pages(api);
     api.get("/v1/categories", async () => categories);
     api.get("/v1/skills", async (req, res) => {
       const q = z

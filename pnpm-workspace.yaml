@@ -6,3 +6,5 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   msgpackr-extract: false
+minimumReleaseAgeExclude:
+  - bullmq@6.9.1

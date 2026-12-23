@@ -48,7 +48,10 @@ export class Reader {
   async read<T>(path: string, signal?: AbortSignal): Promise<T> {
     const o = this.options,
       url =
-        (o.registryUrl ?? "http://localhost:4100").replace(/\/$/, "") +
+        (o.registryUrl ?? "https://agent-skills-store.onrender.com").replace(
+          /\/$/,
+          "",
+        ) +
         "/v1/" +
         path;
     signal?.throwIfAborted();

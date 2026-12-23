@@ -15,7 +15,7 @@ class RegistryError(Exception):
 
 
 class AgentStore:
-    def __init__(self, registry_url: str = "http://127.0.0.1:4100", timeout: float = 10,
+    def __init__(self, registry_url: str = "https://agent-skills-store.onrender.com", timeout: float = 10,
                  cli: Path | None = None):
         if not registry_url.startswith(("http://", "https://")):
             raise ValueError("HTTP registry required")
@@ -54,11 +54,13 @@ class AgentStore:
         return self._read("/" + self._id(skill) + "/versions")
 
     def install(self, skill: str, project: Path, agent: str = "codex",
-                *, confirm: bool = False) -> dict[str, Any]:
+                *, confirm: bool = False, bundle: bool = False) -> dict[str, Any]:
         if not self.cli:
             raise RegistryError("Set cli to the trusted local dist/index.js")
         args = ["node", str(self.cli.resolve(strict=True)), "add", self._id(skill),
                 "--agent", self._id(agent), "--json", "--yes" if confirm is True else "--dry-run"]
+        if bundle:
+            args.append("--bundle")
         result = subprocess.run(args, cwd=project, capture_output=True,
                                 encoding="utf8", timeout=self.timeout)
         if result.returncode:

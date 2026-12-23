@@ -1,11 +1,12 @@
 #!/usr/bin/env node
+import { manifest } from "../sdk/bundle";
 import { Command } from "commander";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, resolve, basename } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { get, search } from "../registry";
 import { slug, validate, scan, paths, location } from "../core";
-import { AgentStore, installed, transact, safe } from "../sdk";
+import { AgentStore, installed, transact, safe } from "../sdk/index";
 import { z } from "zod";
 const cli = new Command()
   .name("agentstore")
@@ -14,6 +15,7 @@ const cli = new Command()
     "search list info inspect add remove update agents doctor scan validate init publish export import",
   )
   .argument("[value]")
+  .option("--bundle", "include verified references, scripts and assets")
   .option("--global")
   .option("--project")
   .option("--agent <name>", "destination", "codex")
@@ -114,6 +116,7 @@ async function main() {
               .array(
                 z.object({
                   source: z.string(),
+                  files: manifest.optional(),
                   sha256: z.string(),
                   commit: z.string().nullable(),
                 }),
@@ -126,6 +129,7 @@ async function main() {
               .map((x) => ({
                 skill: x.source,
                 sha256: x.sha256,
+                files: x.files,
                 ref: x.commit ?? undefined,
               }))
           : [];
@@ -136,7 +140,7 @@ async function main() {
   if (!o.yes) {
     if (!process.stdin.isTTY || o.nonInteractive || o.json)
       throw Error("Use --dry-run or explicitly pass --yes");
-    console.error(plan);
+    console.dir(plan, { depth: null });
     const rl = createInterface({
       input: process.stdin,
       output: process.stderr,
@@ -158,6 +162,7 @@ async function main() {
       skill: x.source,
       ref: x.commit ?? undefined,
       sha256: x.sha256,
+      files: x.files,
     })),
     true,
     remove,

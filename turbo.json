@@ -1,11 +1,12 @@
 {
-  "globalDependencies":["packages/**/*.ts","skills/index/*.json","tsconfig.json"],"tasks": {
+  "globalDependencies": [
+    "packages/**/*.ts",
+    "skills/index/*.json",
+    "tsconfig.json"
+  ],
+  "tasks": {
     "build": {
-      "outputs": [
-        "dist/**",
-        ".next/**",
-        "!.next/cache/**"
-      ]
+      "outputs": ["dist/**", "out/**", ".next/**", "!.next/cache/**"]
     }
   }
 }

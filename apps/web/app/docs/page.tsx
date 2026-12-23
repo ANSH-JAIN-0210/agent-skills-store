@@ -19,8 +19,9 @@ export default function Docs() {
         Inspect the full upstream instructions and license. Remove --dry-run to
         confirm. The default writes .agents/skills in your current directory.
         Use --agent claude for .claude/skills. Keep .agentstore for rollback
-        checks and offline reuse. Only SKILL.md is installed. Check references
-        and assets manually.
+        checks and offline reuse. By default only SKILL.md is installed. Add
+        --bundle --dry-run to review additional files and their hashes. Scripts
+        are copied without execution.
       </p>
       <h2>Discover through HTTP</h2>
       <pre>
