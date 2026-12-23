@@ -1,0 +1,29 @@
+{
+  "name": "@agentstore/sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist","NOTICE.md"
+  ],
+  "scripts": {
+    "build": "tsup index.ts browser.ts --dts --format esm --target node24 --clean"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    }
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "yaml": "^2",
+    "zod": "^4"
+  }
+}

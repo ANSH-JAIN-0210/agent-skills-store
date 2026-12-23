@@ -1,0 +1,305 @@
+@import "tailwindcss";
+:root {
+  color: #22231f;
+  background: #f8f8f4;
+  font:
+    16px Arial,
+    sans-serif;
+}
+button,
+select {
+  cursor: pointer;
+}
+header {
+  border-bottom: 1px solid #dedfd8;
+}
+main,
+nav {
+  width: min(1140px, 91%);
+  margin: auto;
+}
+nav,
+.brand,
+.git,
+.search,
+.chips,
+.bar,
+.bar label,
+.card div,
+footer,
+.command {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+nav {
+  height: 78px;
+  gap: 32px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.brand {
+  margin-right: auto;
+  font-size: 20px;
+  letter-spacing: -0.8px;
+}
+.brand svg,
+h1 span {
+  color: #ec551b;
+}
+.git,
+.load {
+  background: #20221f;
+  color: white;
+  border-radius: 9px;
+  padding: 11px 16px;
+}
+a:hover {
+  text-decoration: underline;
+}
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 50px 0 35px;
+}
+.art {
+  width: 39%;
+  max-height: 300px;
+}
+small,
+kbd,
+em,
+footer,
+code,
+.command {
+  font: 12px monospace;
+}
+small {
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+i {
+  display: inline-block;
+  background: #f1642b;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+}
+h1 {
+  font-weight: 650;
+  font-size: clamp(54px, 6vw, 86px);
+  letter-spacing: -0.076em;
+  line-height: 0.96;
+  margin: 20px 0;
+}
+p {
+  color: #595d56;
+  line-height: 1.55;
+}
+.hero p {
+  font-size: 18px;
+  max-width: 530px;
+}
+.search,
+.card,
+.modal {
+  border: 1px solid #dbddd4;
+  background: white;
+  border-radius: 15px;
+}
+.search {
+  padding: 0 21px;
+  height: 64px;
+  box-shadow: 0 4px 12px #28291f08;
+  border-color: #bcbfb6;
+}
+.search:focus-within,
+.bar label:focus-within {
+  outline: 2px solid #ea632d;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  font-size: 18px;
+}
+kbd,
+.bar label {
+  border: 1px solid #d8d9d2;
+  border-radius: 7px;
+  padding: 6px 10px;
+}
+.chips {
+  flex-wrap: wrap;
+  margin: 20px 0 34px;
+  gap: 8px;
+}
+.chips button {
+  padding: 8px 15px;
+  border: 1px solid #dedfd7;
+  border-radius: 30px;
+  font-size: 14px;
+}
+.chips button[aria-pressed="true"] {
+  background: #252622;
+  color: white;
+}
+.chips button:hover,
+.card:hover {
+  border-color: #f16b32;
+}
+.bar,
+footer {
+  justify-content: space-between;
+}
+.bar {
+  border-top: 1px solid #ddded6;
+  padding: 26px 0 20px;
+}
+.bar label {
+  position: relative;
+  font-size: 14px;
+}
+select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+h2,
+h3 {
+  font-weight: 650;
+  font-size: 26px;
+  letter-spacing: -1px;
+}
+em {
+  vertical-align: middle;
+  background: #eaeae3;
+  border-radius: 6px;
+  padding: 4px 7px;
+}
+.card {
+  text-align: left;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.card div,
+footer {
+  width: 100%;
+}
+.card div > svg,
+.command button {
+  margin-left: auto;
+}
+.card b {
+  padding: 10px;
+  border-radius: 11px;
+}
+.card small {
+  font: 13px Arial;
+  color: #5a5d56;
+}
+h3 {
+  font-size: 21px;
+  letter-spacing: -0.7px;
+  margin: 17px 0 6px;
+}
+.card p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 22px;
+  font-size: 15px;
+}
+footer {
+  margin-top: auto;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+  color: #63665f;
+  font-size: 11px;
+}
+.load {
+  margin: 30px auto;
+  display: block;
+}
+main {
+  padding-bottom: 70px;
+}
+.shade {
+  position: fixed;
+  inset: 0;
+  background: #15171177;
+}
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 94%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 32px;
+  overflow-wrap: anywhere;
+}
+.modal p,
+article p,
+article h2,
+.command {
+  margin: 18px 0;
+}
+.modal a,
+article a {
+  text-decoration: underline;
+}
+.command,
+pre {
+  padding: 14px;
+  background: #242520;
+  color: white;
+  border-radius: 10px;
+  overflow: auto;
+}
+article {
+  max-width: 760px;
+  margin: 55px auto;
+  padding: 15px;
+}
+article h1 {
+  font-size: 48px;
+}
+@media (max-width: 700px) {
+  .art,
+  nav > a:nth-child(2) {
+    display: none;
+  }
+  nav {
+    gap: 12px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .git {
+    padding: 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .hero {
+    padding: 32px 0;
+  }
+  .chips {
+    flex-wrap: nowrap;
+    overflow: auto;
+    white-space: nowrap;
+  }
+  input {
+    font-size: 16px;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "description",
+      "source",
+      "license",
+      "commit",
+      "sha256",
+      "category",
+      "attribution",
+      "version",
+      "security",
+      "evaluation",
+      "validation",
+      "dependencies"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 64
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "source": {
+        "type": "string",
+        "pattern": "^https://github.com/"
+      },
+      "commit": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{40}$"
+      },
+      "sha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "dependencies": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

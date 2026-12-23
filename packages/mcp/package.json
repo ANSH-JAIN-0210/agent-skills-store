@@ -1,0 +1,22 @@
+{
+  "name": "@agentstore/mcp-server",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist","NOTICE.md"
+  ],
+  "scripts": {
+    "build": "tsup index.ts --format esm --target node24 --clean"
+  },
+  "bin": {
+    "agentstore-mcp": "dist/index.js"
+  },
+  "dependencies": {
+    "yaml": "^2",
+    "zod": "^4",
+    "@modelcontextprotocol/sdk": "^1"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "agent-store",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "api": "tsx apps/api/server.ts",
+    "cli": "tsx packages/cli/index.ts",
+    "mcp": "tsx packages/mcp/index.ts",
+    "test": "vitest run tests",
+    "check": "tsc --noEmit",
+    "build": "turbo run build",
+    "ingest": "python scripts/index.py",
+    "lint": "eslint packages apps tests",
+    "format": "prettier --write \"**/*.{tsx,ts,mjs}\""
+  },
+  "dependencies": {
+    "fastify": "^5",
+    "@fastify/rate-limit": "^10",
+    "yaml": "^2",
+    "zod": "^4",
+    "@modelcontextprotocol/sdk": "^1",
+    "commander": "^14",
+    "bullmq": "^5",
+    "meilisearch": "^0.55",
+    "drizzle-orm": "^0.45",
+    "postgres": "^3",
+    "fflate": "^0.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.9",
+    "tsx": "^4",
+    "turbo": "^2",
+    "vitest": "^4",
+    "@types/node": "^24",
+    "@playwright/test": "^1",
+    "prettier": "^3",
+    "eslint": "^9",
+    "typescript-eslint": "^8",
+    "tsup": "^8"
+  }
+}

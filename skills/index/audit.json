@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "synced": "2026-12-23T15:24:37.992954+00:00",
+  "sources": {
+    "sickn33/antigravity-awesome-skills": "5e2576fe813d68e492c53034889d00022c74f3e1",
+    "Jeffallan/claude-skills": "2a775921812cc1621a104c29adc2a72d0d243b9d"
+  },
+  "indexed": 1536,
+  "uniqueIds": 1536,
+  "metadataValidated": 1536,
+  "textScanned": 1536,
+  "licenseReviewed": 0,
+  "executionTested": 0,
+  "brokenLinks": null,
+  "external": {
+    "accepted": 1528,
+    "excluded": 2240,
+    "duplicates": 82,
+    "name": 1,
+    "runtimeRejected": 14,
+    "flagged": 7,
+    "description": 7
+  },
+  "licenses": {
+    "MIT": 938,
+    "CC-BY-4.0": 462,
+    "Apache-2.0": 98,
+    "FSL-1.1-ALv2": 1,
+    "NOASSERTION": 11,
+    "AGPL-3.0": 3,
+    "AGPL-3.0-only": 4,
+    "CC-BY-SA-4.0": 4,
+    "BSD-3-Clause": 1,
+    "CC-BY-3.0": 1,
+    "unspecified": 3,
+    "GPL-3.0-only": 1,
+    "MIT-0": 3,
+    "CC0-1.0": 2,
+    "BSD-3-Clause license": 1,
+    "https://github.com/sympy/sympy/blob/master/LICENSE": 1,
+    "Unknown": 1,
+    "CC-BY-NC-SA-4.0": 1
+  }
+}
