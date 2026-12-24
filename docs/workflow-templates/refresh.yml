@@ -27,6 +27,7 @@ jobs:
           test -n "$SOURCE_COMMIT"
           pnpm ingest
           python scripts/rights.py
+          python scripts/reviews.py
           node scripts/links.mjs
           pnpm test
       - uses: actions/upload-artifact@v4

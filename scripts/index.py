@@ -82,6 +82,9 @@ for pick in curated:
     else:
         with urllib.request.urlopen(base+path,timeout=30) as stream: data=stream.read(250001)
     if len(data)>250000 or hashlib.sha256(data).hexdigest()!=pick['sha256']: raise ValueError(path)
+    if not cached.exists():
+        cached.parent.mkdir(parents=True,exist_ok=True)
+        cached.write_bytes(data)
     result=add(path,data,pick=pick)
     if result!='accepted':raise ValueError((path,result))
     stats['accepted']+=1

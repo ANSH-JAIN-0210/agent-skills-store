@@ -1,6 +1,6 @@
 # Compatibility matrix
 
-All targets use a directory named after the skill containing SKILL.md. Paths below are relative to the project root and home directory respectively. The tests exercise local file creation, update, verification and removal on Windows. A native discovery smoke test on Windows with Codex CLI 0.178.0-alpha.5 reported react-performance enabled after installation and absent after removal. No client versions or operating systems are certified for agent execution. Linux and macOS are CI targets. Detection checks existing skill directories only. Confirm discovery and trust settings in the target client before use.
+All targets use a directory named after the skill containing SKILL.md. Paths below are relative to the project root and home directory respectively. The tests exercise local file creation, update, verification and removal on Windows. On Windows, the v0.3.0 CLI installed react-performance into separate temporary Git projects. Codex CLI 0.180.0-alpha.5 (app-server skills/list), Gemini CLI 0.74.1 (skills list) and OpenCode 1.19.6 (debug skill) discovered the installed skill, then omitted it after removal. No client versions or operating systems are certified for agent execution. Linux and macOS are CI targets. Detection checks existing skill directories only. Confirm discovery and trust settings in the target client before use.
 
 | Adapter and documentation | Project | User | Configuration and limitations |
 | --- | --- | --- | --- |

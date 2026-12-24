@@ -36,6 +36,8 @@ jobs:
           pnpm exec playwright install --with-deps chromium
           pnpm exec playwright test
           docker compose --env-file .env.example config -q
+          pnpm exec tsx scripts/load-test.ts
+          docker compose --env-file .env.example run --build --rm -e MIRROR_CHECK=1 worker
           mkdir release
           for pkg in cli sdk mcp; do (cd packages/$pkg && npm pack --pack-destination ../../release); done
           python -m pip wheel --no-deps ./packages/python -w release
