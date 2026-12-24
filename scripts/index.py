@@ -9,7 +9,7 @@ screen=subprocess.Popen(['node','--import','tsx','scripts/screen.ts'],stdin=subp
 rows={}
 stats=collections.Counter()
 buckets=collections.defaultdict(list)
-def add(path,data,local=False):
+def add(path,data,local=False,pick=None):
     name=P(path).parent.name
     raw=data.decode('utf8').replace('\r\n','\n')
     head,body=raw[4:].split('\n---\n',1)
@@ -39,6 +39,8 @@ def add(path,data,local=False):
     if not revision or (local and subprocess.check_output(['git','show',revision+':'+path])!=data): raise ValueError('Commit originals before indexing')
     digest=hashlib.sha256(data).hexdigest()
     rows[name]=dict(id=name,description=d,category=cat,tags=name.split('-'),source=f'https://github.com/{owner}/blob/{revision}/{path}',commit=revision,maintainer=owner.split('/')[0],attribution=str(m.get('license_attribution') or m.get('source') or owner)[:600],license=license,licenseSource=str(m.get('license_source','')),sha256=digest,version='1.0.0' if local else ref[:12],validation='metadata',security='text-screened',evaluation='untested',compatibility='SKILL.md • agent untested',deprecated=False,installs=None,dependencies=m.get('metadata',{}).get('dependencies','').split() if local else [],original=local)
+    if pick:
+        rows[name].update(description=pick['summary'],category=pick['category'],license=pick['license'],licenseSource=f"https://github.com/{repo}/blob/{ref}/{pick['notice']}",attribution=repo+' contributors')
     return 'accepted'
 for p in sorted(P('skills/original').glob('*/SKILL.md')):
     if add(p.as_posix(),p.read_bytes(),True)!='accepted': raise ValueError(p)
@@ -68,12 +70,27 @@ for repo,ref in sources.items():
         except (ValueError,TypeError,KeyError,AttributeError,yaml.YAMLError):stats['invalid']+=1
     proc.stdin.close()
     if proc.wait():raise RuntimeError('git cat-file failed')
+import urllib.request
+curated=json.loads(P('skills/curated.json').read_text(encoding='utf8'))
+for pick in curated:
+    repo,ref,path=pick['repo'],pick['ref'],pick['path']
+    if not re.fullmatch(r'[\w.-]+/[\w.-]+',repo) or not re.fullmatch('[a-f0-9]{40}',ref) or path.split('/')[-2:]!=[pick['id'],'SKILL.md']: raise ValueError(pick)
+    base=f'https://raw.githubusercontent.com/{repo}/{ref}/'
+    cached=P(os.getenv('CURATED_CACHE','.sources/curated'))/(pick['id']+'.md')
+    if cached.exists() and hashlib.sha256(cached.read_bytes()).hexdigest()==pick['sha256']:
+        data=cached.read_bytes()
+    else:
+        with urllib.request.urlopen(base+path,timeout=30) as stream: data=stream.read(250001)
+    if len(data)>250000 or hashlib.sha256(data).hexdigest()!=pick['sha256']: raise ValueError(path)
+    result=add(path,data,pick=pick)
+    if result!='accepted':raise ValueError((path,result))
+    stats['accepted']+=1
 screen.stdin.close()
 if screen.wait():raise RuntimeError('screen failed')
 out=P('skills/index')
 out.mkdir(exist_ok=True,parents=True)
 (out/'catalog.json').write_text(json.dumps(list(rows.values()),ensure_ascii=False),encoding='utf8')
 (out/'originals.json').write_text(json.dumps({p.parent.name:p.read_text(encoding='utf8') for p in P('skills/original').glob('*/SKILL.md')}))
-audit=dict(schema=1,synced=datetime.datetime.now(datetime.timezone.utc).isoformat(),sources=sources,indexed=len(rows),uniqueIds=len(rows),metadataValidated=len(rows),textScanned=len(rows),licenseReviewed=0,executionTested=0,brokenLinks=None,external=dict(stats),licenses=collections.Counter(r['license'] for r in rows.values()))
+audit=dict(schema=1,synced=datetime.datetime.now(datetime.timezone.utc).isoformat(),sources=sources,curatedSources={p["repo"]:p["ref"] for p in curated},indexed=len(rows),uniqueIds=len(rows),metadataValidated=len(rows),textScanned=len(rows),licenseReviewed=0,executionTested=0,brokenLinks=None,external=dict(stats),licenses=collections.Counter(r['license'] for r in rows.values()))
 (out/'audit.json').write_text(json.dumps(audit,indent=2))
 print(str(audit)[:650])

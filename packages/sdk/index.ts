@@ -103,7 +103,11 @@ async function github(spec: string, ref: string) {
   const commit = z
     .string()
     .regex(/^[0-9a-f]{40}$/)
-    .parse((await read("/commits/" + encodeURIComponent(ref))).sha);
+    .parse(
+      /^[0-9a-f]{40}$/.test(ref)
+        ? ref
+        : (await read("/commits/" + encodeURIComponent(ref))).sha,
+    );
   const path = [...parts, "SKILL.md"].join("/");
   const blob = await read("/contents/" + path + "?ref=" + commit);
   if (

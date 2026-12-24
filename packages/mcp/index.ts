@@ -1,9 +1,10 @@
+import { preview } from "../discovery";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { categories, get, search } from "../registry";
 import { slug, scan, validate } from "../core";
-const server = new McpServer({ name: "agentstore", version: "0.2.0" });
+const server = new McpServer({ name: "agentstore", version: "0.3.0" });
 const reply = (v: unknown) => ({
   content: [{ type: "text" as const, text: JSON.stringify(v) }],
 });
@@ -32,7 +33,7 @@ for (const name of [
         name === "check_compatibility"
           ? row.compatibility
           : name === "get_install_instructions"
-            ? "agentstore add " + id + " --dry-run"
+            ? preview(row)
             : name === "get_skill"
               ? { id, description: row.description, source: row.source }
               : row,

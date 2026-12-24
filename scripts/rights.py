@@ -41,6 +41,16 @@ for name, ref in json.loads((out/'audit.json').read_text())['sources'].items():
     if read.wait():raise RuntimeError('Git read failed')
 for row in rows:
     if row['original']:evidence[row['id']]={'declared':row['license'],'status':'original','notice':'LICENSE'}
+import urllib.request
+notices={}
+for pick in json.loads(Path('skills/curated.json').read_text()):
+    url='https://raw.githubusercontent.com/'+pick['repo']+'/'+pick['ref']+'/'+pick['notice']
+    if url not in notices:
+        with urllib.request.urlopen(url,timeout=25) as stream:
+            notices[url]=' '.join(stream.read(200000).decode(errors='replace').lower().split())
+    if not all(t in notices[url] for t in rules[pick['license']]): raise ValueError(url)
+    status='adjacent notice matches' if '/' in pick['notice'] else 'repository notice matches'
+    evidence[pick['id']]={'declared':pick['license'],'status':status,'notice':url}
 assert len(evidence)==len(rows)
 summary=dict(collections.Counter(x['status'] for x in evidence.values()))
 (out/'license-evidence.json').write_text(json.dumps(dict(summary=summary,entries=evidence),indent=2)+'\n')

@@ -1,9 +1,9 @@
 {
   "summary": {
-    "adjacent notice matches": 673,
-    "repository notice matches": 519,
+    "adjacent notice matches": 676,
+    "repository notice matches": 532,
     "manual review": 336,
-    "original": 29
+    "original": 32
   },
   "entries": {
     "00-andruia-consultant": {
@@ -7716,6 +7716,11 @@
       "status": "original",
       "notice": "LICENSE"
     },
+    "multi-currency-checkout": {
+      "declared": "MIT",
+      "status": "original",
+      "notice": "LICENSE"
+    },
     "nginx-routing-review": {
       "declared": "MIT",
       "status": "original",
@@ -7776,6 +7781,11 @@
       "status": "original",
       "notice": "LICENSE"
     },
+    "rtl-layout-review": {
+      "declared": "MIT",
+      "status": "original",
+      "notice": "LICENSE"
+    },
     "system-design-review": {
       "declared": "MIT",
       "status": "original",
@@ -7786,10 +7796,95 @@
       "status": "original",
       "notice": "LICENSE"
     },
+    "time-zone-regression": {
+      "declared": "MIT",
+      "status": "original",
+      "notice": "LICENSE"
+    },
     "typescript-refactor": {
       "declared": "MIT",
       "status": "original",
       "notice": "LICENSE"
+    },
+    "frontend-design": {
+      "declared": "Apache-2.0",
+      "status": "adjacent notice matches",
+      "notice": "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/LICENSE.txt"
+    },
+    "systematic-debugging": {
+      "declared": "MIT",
+      "status": "repository notice matches",
+      "notice": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE"
+    },
+    "supabase-postgres-best-practices": {
+      "declared": "MIT",
+      "status": "repository notice matches",
+      "notice": "https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/LICENSE"
+    },
+    "agent-browser": {
+      "declared": "Apache-2.0",
+      "status": "repository notice matches",
+      "notice": "https://raw.githubusercontent.com/vercel-labs/agent-browser/4afc37cda839e2b6c6811c8967cfea98e8193492/LICENSE"
+    },
+    "ai-seo": {
+      "declared": "MIT",
+      "status": "repository notice matches",
+      "notice": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/52e78c716af775e50b80f72025413872aa0b09b5/LICENSE"
+    },
+    "stripe-best-practices": {
+      "declared": "MIT",
+      "status": "repository notice matches",
+      "notice": "https://raw.githubusercontent.com/stripe/ai/a5ce32a26dfa46cc41835fb33dbbf0b1d7443618/LICENSE"
+    },
+    "webapp-testing": {
+      "declared": "Apache-2.0",
+      "status": "adjacent notice matches",
+      "notice": "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/webapp-testing/LICENSE.txt"
+    },
+    "enhance-prompt": {
+      "declared": "Apache-2.0",
+      "status": "repository notice matches",
+      "notice": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/5f0a59a4b58fd4e1eac60b95447bfb8005412902/LICENSE"
+    },
+    "mcp-builder": {
+      "declared": "Apache-2.0",
+      "status": "adjacent notice matches",
+      "notice": "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/mcp-builder/LICENSE.txt"
+    },
+    "test-driven-development": {
+      "declared": "MIT",
+      "status": "repository notice matches",
+      "notice": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE"
+    },
+    "customer-research": {
+      "declared": "MIT",
+      "status": "repository notice matches",
+      "notice": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/52e78c716af775e50b80f72025413872aa0b09b5/LICENSE"
+    },
+    "find-skills": {
+      "declared": "MIT",
+      "status": "repository notice matches",
+      "notice": "https://raw.githubusercontent.com/vercel-labs/skills/cf40f6eb937e8ec9212250622e95d59b276f6802/LICENSE"
+    },
+    "brainstorming": {
+      "declared": "MIT",
+      "status": "repository notice matches",
+      "notice": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE"
+    },
+    "writing-plans": {
+      "declared": "MIT",
+      "status": "repository notice matches",
+      "notice": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE"
+    },
+    "verification-before-completion": {
+      "declared": "MIT",
+      "status": "repository notice matches",
+      "notice": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE"
+    },
+    "content-strategy": {
+      "declared": "MIT",
+      "status": "repository notice matches",
+      "notice": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/52e78c716af775e50b80f72025413872aa0b09b5/LICENSE"
     }
   }
 }

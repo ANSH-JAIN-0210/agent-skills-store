@@ -1,3 +1,4 @@
+import { preview, collections } from "../../packages/discovery";
 import type { FastifyInstance } from "fastify";
 import { catalog } from "../../packages/registry";
 import { createHash } from "node:crypto";
@@ -15,6 +16,7 @@ export function pages(api: FastifyInstance) {
       .map((path) => "<url><loc>" + base + path + "</loc></url>")
       .join("") +
     "</urlset>";
+  api.get("/v1/collections", async () => collections);
   api.get("/sitemap.xml", async (_, r) =>
     r.type("application/xml").send(sitemap),
   );
@@ -54,7 +56,7 @@ export function pages(api: FastifyInstance) {
     const link = base + "/skills/" + id;
     const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${id} · Agent Skills Store</title>
 <link rel="canonical" href="${link}"><meta name="description" content="${escape(description)}"><meta property="og:title" content="${id} · Agent Skills Store"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${link}"><meta property="og:image" content="${base}/preview.png"><meta name="twitter:card" content="summary_large_image">
-<style>body{font:17px/1.6 system-ui;margin:0;background:#f8f8f4;color:#242520}main{max-width:790px;margin:auto;padding:5vw;overflow-wrap:anywhere}nav{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:24px;margin-bottom:56px}a{color:inherit;text-underline-offset:5px}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.06em;line-height:1;margin:12px 0}small{font-weight:700;color:#a63b0b}pre{background:#242520;color:white;padding:18px;border-radius:12px;white-space:pre-wrap}section{border:1px solid #ddd;border-radius:16px;background:white;margin:32px 0;padding:24px}code{font-size:14px}h2{margin:0;letter-spacing:-.04em}</style></head><body><main><nav><a href="/">← Agent Skills Store</a><a href="/docs/">Installation guide</a></nav><small>${escape(category)} · ${escape(version)}</small><h1>${id}</h1><p>${escape(description)}</p><section><h2>Preview installation</h2><pre>agentstore add ${id} --dry-run</pre>Review the source and permissions first. Include <code>--bundle</code> to inspect additional files. Automated screening cannot guarantee safe behavior.</section><h2>Source and license</h2><p>${escape(attribution)} · ${escape(license)}</p><a href="${escape(source)}">Read pinned instructions ↗</a> · <a href="/v1/skills/${id}">View JSON</a><p><code>SHA-256 ${sha256}</code></p></main></body></html>`;
+<style>body{font:17px/1.6 system-ui;margin:0;background:#f8f8f4;color:#242520}main{max-width:790px;margin:auto;padding:5vw;overflow-wrap:anywhere}nav{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:24px;margin-bottom:56px}a{color:inherit;text-underline-offset:5px}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.06em;line-height:1;margin:12px 0}small{font-weight:700;color:#a63b0b}pre{background:#242520;color:white;padding:18px;border-radius:12px;white-space:pre-wrap}section{border:1px solid #ddd;border-radius:16px;background:white;margin:32px 0;padding:24px}code{font-size:14px}h2{margin:0;letter-spacing:-.04em}</style></head><body><main><nav><a href="/">← Agent Skills Store</a><a href="/docs/">Installation guide</a></nav><small>${escape(category)} · ${escape(version)}</small><h1>${id}</h1><p>${escape(description)}</p><section><h2>Preview installation</h2><pre>${escape(preview(skill))}</pre>Use CLI v0.3.0 and review the source and permissions first. Include <code>--bundle</code> to inspect additional files. Automated screening cannot guarantee safe behavior.</section><h2>Source and license</h2><p>${escape(attribution)} · ${escape(license)}</p><a href="${escape(source)}">Read pinned instructions ↗</a> · <a href="/v1/skills/${id}">View JSON</a><p><code>SHA-256 ${sha256}</code></p></main></body></html>`;
     return r
       .header("cache-control", "public,max-age=300")
       .type("text/html")

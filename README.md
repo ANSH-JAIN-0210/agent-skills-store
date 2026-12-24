@@ -2,9 +2,38 @@
 
 An open-source skill registry for AI agents. Search instructions, inspect pinned sources and preview what an installation will change.
 
-[Live marketplace](https://agent-skills-store.onrender.com/) · [Docs](https://agent-skills-store.onrender.com/docs/) · [Public API](https://agent-skills-store.onrender.com/v1/categories) · [Downloads](https://github.com/ANSH-JAIN-0210/agent-skills-store/releases/tag/v0.2.0)
+[Live marketplace](https://agent-skills-store.onrender.com/) · [Docs](https://agent-skills-store.onrender.com/docs/) · [Public API](https://agent-skills-store.onrender.com/v1/categories) · [Downloads](https://github.com/ANSH-JAIN-0210/agent-skills-store/releases/tag/v0.3.0)
 
-**Developer preview.** The [snapshot](skills/index/audit.json) contains 1,557 unique IDs, including 29 originals. Every entry passed metadata, content and heuristic text checks. Agent execution and per-entry license reviews are pending. See [implementation status](docs/IMPLEMENTATION_STATUS.md), [attribution](NOTICE.md) and [security guidance](SECURITY.md).
+**Developer preview.** The [snapshot](skills/index/audit.json) contains 1,576 unique IDs, including 32 originals. Every entry passed metadata, content and heuristic text checks. Agent execution and per-entry license reviews are pending. See [implementation status](docs/IMPLEMENTATION_STATUS.md), [attribution](NOTICE.md) and [security guidance](SECURITY.md).
+
+## Start with a task
+
+| Collection | What you can do |
+| --- | --- |
+| [Launch worldwide](https://agent-skills-store.onrender.com/?collection=global) | Check Arabic layouts, currency precision and daylight saving changes before rollout. |
+| [Build a product](https://agent-skills-store.onrender.com/?collection=ship) | Turn an idea into a design, review the database and test the web app. |
+| [Fix a bug](https://agent-skills-store.onrender.com/?collection=fix) | Reproduce the symptom, isolate the cause and write a regression test. |
+| [Reach customers](https://agent-skills-store.onrender.com/?collection=grow) | Turn customer interviews into topics and review how search engines find them. |
+| [Build an agent](https://agent-skills-store.onrender.com/?collection=agents) | Find existing skills, design an MCP integration and evaluate retrieval. |
+
+Try `diseño web`, `调试`, `भुगतान`, `المنطقة الزمنية` or `データベース` in the [marketplace](https://agent-skills-store.onrender.com/). Selected skills have multilingual search terms. Source instructions retain their original language.
+
+## Preview an install
+
+Use Node 24 and the [0.3.0 release](https://github.com/ANSH-JAIN-0210/agent-skills-store/releases/tag/v0.3.0) for the latest bundled catalog. Older npm packages use an earlier snapshot.
+
+```sh
+npm install -g https://github.com/ANSH-JAIN-0210/agent-skills-store/releases/download/v0.3.0/ansh-jain-agentstore-cli-0.3.0.tgz
+agentstore add time-zone-regression --dry-run
+```
+
+### Three original skills to try
+
+- [RTL layout review](skills/original/rtl-layout-review/SKILL.md) checks focus order, mirrored controls and a mixed Arabic and Latin invoice number.
+- [Time zone regression](skills/original/time-zone-regression/SKILL.md) reproduces skipped and repeated calendar times with fixed test dates.
+- [Multi-currency checkout](skills/original/multi-currency-checkout/SKILL.md) tests rounding, refunds and currency precision with sandbox fixtures.
+
+Browse [16 additional selections](skills/curated.json) from eight upstream projects, including [Anthropic frontend design](https://agent-skills-store.onrender.com/skills/frontend-design), [Supabase Postgres practices](https://agent-skills-store.onrender.com/skills/supabase-postgres-best-practices) and [Vercel browser automation](https://agent-skills-store.onrender.com/skills/agent-browser). Featured order is editorial. See [source and license notes](NOTICE.md).
 
 ## Try it locally
 
@@ -46,7 +75,7 @@ Use a single agent and scope per lock. Export outputs JSON. Update uses the curr
 Install the tested archives from GitHub Releases. The unscoped npm name agentstore belongs to a different project. For the CLI use the following command.
 
 ```sh
-npm install -g https://github.com/ANSH-JAIN-0210/agent-skills-store/releases/download/v0.2.0/ansh-jain-agentstore-cli-0.2.0.tgz
+npm install -g https://github.com/ANSH-JAIN-0210/agent-skills-store/releases/download/v0.3.0/ansh-jain-agentstore-cli-0.3.0.tgz
 agentstore search docker
 ```
 

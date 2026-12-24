@@ -1,4 +1,11 @@
 "use client";
+import {
+  collections,
+  preview,
+  rank,
+  normalize,
+  searchable,
+} from "../../../packages/discovery";
 import { useState, useEffect, useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
@@ -83,8 +90,21 @@ export default function Store({ rows }: { rows: Row[] }) {
     [count, more] = useState(12),
     [sort, order] = useState("Featured"),
     [copied, copy] = useState(false);
+  const [pack, choose] = useState("");
+  const current = collections.find((p) => p.slug === pack);
+  function selectPack(slug: string) {
+    choose(slug);
+    set("All skills");
+    setQ("");
+    more(12);
+    history.replaceState(null, "", slug ? "/?collection=" + slug : "/");
+  }
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
+    const initial = new URLSearchParams(window.location.search).get(
+      "collection",
+    );
+    if (initial && collections.some((p) => p.slug === initial)) choose(initial);
     function key(e: KeyboardEvent) {
       if (
         e.key === "/" &&
@@ -100,14 +120,19 @@ export default function Store({ rows }: { rows: Row[] }) {
   }, []);
   const results = rows.filter(
     (x) =>
+      (!current || current.ids.includes(x.id)) &&
       (cat === "All skills" || x.category === cat) &&
-      q
-        .trim()
-        .toLowerCase()
+      normalize(q)
         .split(/\s+/)
-        .every((t) => (x.id + " " + x.description).toLowerCase().includes(t)),
+        .every((t) => searchable(x).includes(t)),
   );
   if (sort === "Name A–Z") results.sort((a, b) => a.id.localeCompare(b.id));
+  else
+    results.sort((a, b) =>
+      current
+        ? current.ids.indexOf(a.id) - current.ids.indexOf(b.id)
+        : rank(a.id) - rank(b.id),
+    );
   return (
     <main>
       <section className="hero">
@@ -133,6 +158,7 @@ export default function Store({ rows }: { rows: Row[] }) {
           ref={input}
           value={q}
           onChange={(e) => {
+            if (pack) selectPack("");
             setQ(e.target.value);
             more(12);
           }}
@@ -147,12 +173,25 @@ export default function Store({ rows }: { rows: Row[] }) {
           <kbd>/</kbd>
         )}
       </label>
+      <div className="collections" aria-label="Skill collections">
+        <strong>Collections</strong>
+        {collections.map((p) => (
+          <button
+            key={p.slug}
+            aria-pressed={p.slug === pack}
+            onClick={() => selectPack(p.slug === pack ? "" : p.slug)}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
       <div className="chips">
         {["All skills", ...new Set(rows.map((x) => x.category))].map((c) => (
           <button
             key={c}
-            aria-pressed={c === cat}
+            aria-pressed={!current && c === cat}
             onClick={() => {
+              if (pack) selectPack("");
               set(c);
               more(12);
             }}
@@ -164,7 +203,7 @@ export default function Store({ rows }: { rows: Row[] }) {
       <section id="catalog">
         <div className="bar">
           <h2>
-            {q ? "Search results" : cat}{" "}
+            {q ? "Search results" : (current?.label ?? cat)}{" "}
             <em aria-live="polite">{results.length.toLocaleString("en-US")}</em>
           </h2>
           <label>
@@ -184,7 +223,7 @@ export default function Store({ rows }: { rows: Row[] }) {
           {results.slice(0, count).map((x) => {
             const j = rows.indexOf(x) % 8,
               Icon = icons[j],
-              command = "agentstore add " + x.id + " --dry-run";
+              command = preview(x);
             return (
               <Dialog.Root key={x.id} onOpenChange={() => copy(false)}>
                 <Dialog.Trigger className="card">
@@ -234,13 +273,13 @@ export default function Store({ rows }: { rows: Row[] }) {
                     </p>
                     <code>SHA-256 {x.sha256}</code>
                     <p>
-                      Text screened only. Review the source and license first.
-                      Use --bundle to include supporting files. Agent behavior
-                      is untested.
+                      Use CLI v0.3.0. Review the source and license first. Use
+                      --bundle to include supporting files. Agent behavior is
+                      untested.
                     </p>
                     <div className="command">
                       <Terminal size={18} />
-                      {command}
+                      <span>{command}</span>
                       <button
                         aria-label="Copy command"
                         onClick={async () => {

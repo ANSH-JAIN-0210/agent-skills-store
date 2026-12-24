@@ -303,3 +303,43 @@ article h1 {
     font-size: 16px;
   }
 }
+.collections {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.collections strong {
+  color: #665e55;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.collections button {
+  border-bottom: 2px solid transparent;
+}
+.collections button:hover,
+.collections button[aria-pressed="true"] {
+  border-color: #ef642c;
+  color: #a7350a;
+}
+.command span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.command svg {
+  flex-shrink: 0;
+}
+@media (max-width: 700px) {
+  .collections {
+    gap: 10px 16px;
+  }
+  .collections strong {
+    width: 100%;
+  }
+  .bar h2 {
+    font-size: 21px;
+  }
+}

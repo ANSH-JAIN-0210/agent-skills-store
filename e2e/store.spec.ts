@@ -21,3 +21,14 @@ for (const width of [390, 1440])
       "Review before applying",
     );
   });
+test("shared collection and multilingual discovery", async ({ page }) => {
+  await page.goto("/?collection=global");
+  await expect(page.locator(".card")).toHaveCount(5);
+  await page.getByRole("button", { name: "Fix a bug", exact: true }).click();
+  await expect(page.locator(".card")).toHaveCount(4);
+  await page.getByRole("textbox").fill("网页设计");
+  await page.locator(".card").first().click();
+  await expect(page.getByRole("dialog")).toContainText(
+    "github:anthropics/skills/skills/frontend-design --ref",
+  );
+});

@@ -3,8 +3,8 @@ export default function Docs() {
     <article>
       <h1>Install a skill</h1>
       <p>
-        Download version 0.2.0 from{" "}
-        <a href="https://github.com/ANSH-JAIN-0210/agent-skills-store/releases/tag/v0.2.0">
+        For the newest skills, download version 0.3.0 from{" "}
+        <a href="https://github.com/ANSH-JAIN-0210/agent-skills-store/releases/tag/v0.3.0">
           GitHub Releases
         </a>
         . Check SHA256SUMS before installing. The unscoped npm package named
@@ -12,9 +12,20 @@ export default function Docs() {
       </p>
       <pre>
         {
-          "npm install -g ./ansh-jain-agentstore-cli-0.2.0.tgz\nagentstore add react-performance --dry-run"
+          "npm install -g ./ansh-jain-agentstore-cli-0.3.0.tgz\nagentstore add react-performance --dry-run"
         }
       </pre>
+      <h2>Explore by task</h2>
+      <p>
+        Start with <a href="/?collection=global">Launch worldwide</a> to test
+        languages, billing and dates. Try searching for diseño web, 时区 or
+        भुगतान. These terms help you find selected skills. Instructions remain in
+        their original language.
+      </p>
+      <p>
+        For the full collection list and skill IDs, use{" "}
+        <a href="/v1/collections">GET /v1/collections</a>.
+      </p>
       <h2>Build from source</h2>
       <p>
         Use Node 24 and pnpm 11. From a clean checkout of the{" "}

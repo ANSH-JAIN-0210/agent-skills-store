@@ -1,19 +1,29 @@
 {
   "schema": 1,
-  "synced": "2026-12-23T15:38:16.612413+00:00",
+  "synced": "2026-12-24T15:14:18.642780+00:00",
   "sources": {
     "sickn33/antigravity-awesome-skills": "5e2576fe813d68e492c53034889d00022c74f3e1",
     "Jeffallan/claude-skills": "2a775921812cc1621a104c29adc2a72d0d243b9d"
   },
-  "indexed": 1557,
-  "uniqueIds": 1557,
-  "metadataValidated": 1557,
-  "textScanned": 1557,
+  "curatedSources": {
+    "anthropics/skills": "719bc4d770751e89b8937629f83a2f87bcdef070",
+    "obra/superpowers": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "supabase/agent-skills": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+    "vercel-labs/agent-browser": "4afc37cda839e2b6c6811c8967cfea98e8193492",
+    "coreyhaines31/marketingskills": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "stripe/ai": "a5ce32a26dfa46cc41835fb33dbbf0b1d7443618",
+    "google-labs-code/stitch-skills": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+    "vercel-labs/skills": "cf40f6eb937e8ec9212250622e95d59b276f6802"
+  },
+  "indexed": 1576,
+  "uniqueIds": 1576,
+  "metadataValidated": 1576,
+  "textScanned": 1576,
   "licenseReviewed": 0,
   "executionTested": 0,
   "brokenLinks": 0,
   "external": {
-    "accepted": 1528,
+    "accepted": 1544,
     "excluded": 2240,
     "duplicates": 82,
     "name": 1,
@@ -22,9 +32,9 @@
     "description": 7
   },
   "licenses": {
-    "MIT": 959,
+    "MIT": 973,
     "CC-BY-4.0": 462,
-    "Apache-2.0": 98,
+    "Apache-2.0": 103,
     "FSL-1.1-ALv2": 1,
     "NOASSERTION": 11,
     "AGPL-3.0": 3,
@@ -41,11 +51,11 @@
     "Unknown": 1,
     "CC-BY-NC-SA-4.0": 1
   },
-  "liveHashesMatched": 1557,
+  "liveHashesMatched": 1576,
   "licenseTriage": {
-    "adjacent notice matches": 673,
-    "repository notice matches": 519,
+    "adjacent notice matches": 676,
+    "repository notice matches": 532,
     "manual review": 336,
-    "original": 29
+    "original": 32
   }
 }

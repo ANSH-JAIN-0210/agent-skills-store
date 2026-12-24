@@ -1,0 +1,178 @@
+[
+  {
+    "id": "frontend-design",
+    "category": "Design",
+    "summary": "Build a distinctive landing page from a product brief.",
+    "repo": "anthropics/skills",
+    "path": "skills/frontend-design/SKILL.md",
+    "ref": "719bc4d770751e89b8937629f83a2f87bcdef070",
+    "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+    "license": "Apache-2.0",
+    "notice": "skills/frontend-design/LICENSE.txt"
+  },
+  {
+    "id": "systematic-debugging",
+    "category": "Testing",
+    "summary": "Trace a recurring failure to the first broken assumption.",
+    "repo": "obra/superpowers",
+    "path": "skills/systematic-debugging/SKILL.md",
+    "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+    "license": "MIT",
+    "notice": "LICENSE"
+  },
+  {
+    "id": "supabase-postgres-best-practices",
+    "category": "Data",
+    "summary": "Check slow queries, indexes and connection usage in Postgres.",
+    "repo": "supabase/agent-skills",
+    "path": "skills/supabase-postgres-best-practices/SKILL.md",
+    "ref": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+    "sha256": "ad65e776f45e761bafc609d3f506c77c1032225aa65e0c4c02f241b8071e5855",
+    "license": "MIT",
+    "notice": "LICENSE"
+  },
+  {
+    "id": "agent-browser",
+    "category": "Tools",
+    "summary": "Walk through a real browser flow and capture evidence of each step.",
+    "repo": "vercel-labs/agent-browser",
+    "path": "skills/agent-browser/SKILL.md",
+    "ref": "4afc37cda839e2b6c6811c8967cfea98e8193492",
+    "sha256": "5cd77d86dd53dfac68c20f43c52837db19a1847643e310b8d656b4390e15d876",
+    "license": "Apache-2.0",
+    "notice": "LICENSE"
+  },
+  {
+    "id": "ai-seo",
+    "category": "Product",
+    "summary": "Check whether answer engines can find and cite your product documentation.",
+    "repo": "coreyhaines31/marketingskills",
+    "path": "skills/ai-seo/SKILL.md",
+    "ref": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "sha256": "d17536c27724cfbd3c945c0e133bd5cbe6f1740f998dcaac5c66db55a4ea1862",
+    "license": "MIT",
+    "notice": "LICENSE"
+  },
+  {
+    "id": "stripe-best-practices",
+    "category": "Backend",
+    "summary": "Choose a Stripe checkout or subscription flow before writing code.",
+    "repo": "stripe/ai",
+    "path": "providers/agent-plugins/plugin/skills/stripe-best-practices/SKILL.md",
+    "ref": "a5ce32a26dfa46cc41835fb33dbbf0b1d7443618",
+    "sha256": "0b73cc40793e150c6500b79a5f531eff47222d6710f512a1cc2827624d6b59f1",
+    "license": "MIT",
+    "notice": "LICENSE"
+  },
+  {
+    "id": "webapp-testing",
+    "category": "Testing",
+    "summary": "Exercise a local web app with Playwright and inspect screenshots and logs.",
+    "repo": "anthropics/skills",
+    "path": "skills/webapp-testing/SKILL.md",
+    "ref": "719bc4d770751e89b8937629f83a2f87bcdef070",
+    "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+    "license": "Apache-2.0",
+    "notice": "skills/webapp-testing/LICENSE.txt"
+  },
+  {
+    "id": "enhance-prompt",
+    "category": "Design",
+    "summary": "Turn a rough product idea into a precise Stitch interface prompt.",
+    "repo": "google-labs-code/stitch-skills",
+    "path": "plugins/stitch-utilities/skills/enhance-prompt/SKILL.md",
+    "ref": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+    "sha256": "ccb200c798072438b642b1fa6a5c515563159e2fab3d56e813d76d8afa9a7ce6",
+    "license": "Apache-2.0",
+    "notice": "LICENSE"
+  },
+  {
+    "id": "mcp-builder",
+    "category": "AI & agents",
+    "summary": "Design an MCP server with tools an agent can discover and use.",
+    "repo": "anthropics/skills",
+    "path": "skills/mcp-builder/SKILL.md",
+    "ref": "719bc4d770751e89b8937629f83a2f87bcdef070",
+    "sha256": "b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c",
+    "license": "Apache-2.0",
+    "notice": "skills/mcp-builder/LICENSE.txt"
+  },
+  {
+    "id": "test-driven-development",
+    "category": "Testing",
+    "summary": "Turn a bug report into a failing test before changing the implementation.",
+    "repo": "obra/superpowers",
+    "path": "skills/test-driven-development/SKILL.md",
+    "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+    "license": "MIT",
+    "notice": "LICENSE"
+  },
+  {
+    "id": "customer-research",
+    "category": "Product",
+    "summary": "Extract buying objections and customer language from interviews.",
+    "repo": "coreyhaines31/marketingskills",
+    "path": "skills/customer-research/SKILL.md",
+    "ref": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "sha256": "b9f9c4bd9fe43e500258be5fac79e3b35a242914526e24dec812042267e40a06",
+    "license": "MIT",
+    "notice": "LICENSE"
+  },
+  {
+    "id": "find-skills",
+    "category": "AI & agents",
+    "summary": "Locate an existing skill for a job before writing a new one.",
+    "repo": "vercel-labs/skills",
+    "path": "skills/find-skills/SKILL.md",
+    "ref": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+    "sha256": "f9b871b279ed2af6400435f7f1ed4168e8e2db9f86b94c4baba0a50a235c09a6",
+    "license": "MIT",
+    "notice": "LICENSE"
+  },
+  {
+    "id": "brainstorming",
+    "category": "Product",
+    "summary": "Clarify the tradeoffs and scope of a feature before building it.",
+    "repo": "obra/superpowers",
+    "path": "skills/brainstorming/SKILL.md",
+    "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "76fc1645fc9f1d0945e523808d7cbcc4df5edc03dfa6b634f52bc20d7f7733d3",
+    "license": "MIT",
+    "notice": "LICENSE"
+  },
+  {
+    "id": "writing-plans",
+    "category": "Tools",
+    "summary": "Break an approved design into implementation steps with checks.",
+    "repo": "obra/superpowers",
+    "path": "skills/writing-plans/SKILL.md",
+    "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "8b9dc99f47da6f61983203fe4dc0f47d4ca7bdb75bfe81964b2ccbf3b32e3b3b",
+    "license": "MIT",
+    "notice": "LICENSE"
+  },
+  {
+    "id": "verification-before-completion",
+    "category": "Testing",
+    "summary": "Collect fresh test evidence before reporting a fix as complete.",
+    "repo": "obra/superpowers",
+    "path": "skills/verification-before-completion/SKILL.md",
+    "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+    "license": "MIT",
+    "notice": "LICENSE"
+  },
+  {
+    "id": "content-strategy",
+    "category": "Product",
+    "summary": "Prioritize content topics around customer questions and product goals.",
+    "repo": "coreyhaines31/marketingskills",
+    "path": "skills/content-strategy/SKILL.md",
+    "ref": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "sha256": "475d3c462eaa7475cba34da991f0ecd4596abb2502309c385cd5fd5deb3ba0c9",
+    "license": "MIT",
+    "notice": "LICENSE"
+  }
+]
