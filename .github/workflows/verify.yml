@@ -1,0 +1,50 @@
+name: Verify and package
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install -g pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - run: python -m pip install -r requirements.txt
+      - run: pnpm audit --prod
+      - run: pnpm check
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      - run: python -m pytest packages/python
+      - if: runner.os == 'Linux'
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright test
+          docker compose --env-file .env.example config -q
+          pnpm exec tsx scripts/load-test.ts
+          docker compose --env-file .env.example run --build --rm -e MIRROR_CHECK=1 worker
+          mkdir release
+          for pkg in cli sdk mcp; do (cd packages/$pkg && npm pack --pack-destination ../../release); done
+          python -m pip wheel --no-deps ./packages/python -w release
+          cp skills/index/*.json release/
+          cd release && sha256sum * > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: candidates-${{ github.sha }}
+          path: release/
