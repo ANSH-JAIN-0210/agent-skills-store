@@ -6,6 +6,7 @@ import {
   normalize,
   searchable,
 } from "../../../packages/discovery";
+import { Evaluation } from "./evaluation";
 import { useState, useEffect, useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
@@ -293,6 +294,7 @@ export default function Store({ rows }: { rows: Row[] }) {
                     <a href={x.source}>View source ↗</a> ·{" "}
                     <a href={"/skills/" + x.id}>Permalink</a> ·{" "}
                     <a href="/docs/">Installation guide</a>
+                    <Evaluation id={x.id} />
                   </Dialog.Content>
                 </Dialog.Portal>
               </Dialog.Root>

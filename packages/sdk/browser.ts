@@ -97,6 +97,11 @@ export class Reader {
     list: (q: Query = {}) => this.skills.search(q),
     get: (id: string, s?: AbortSignal) =>
       this.read<Skill>("skills/" + encodeURIComponent(id), s),
+    evaluations: (id: string, s?: AbortSignal) =>
+      this.read<{ current: unknown[]; history: unknown[] }>(
+        "skills/" + encodeURIComponent(id) + "/evaluations",
+        s,
+      ),
     versions: (id: string, s?: AbortSignal) =>
       this.read<string[]>("skills/" + encodeURIComponent(id) + "/versions", s),
   };

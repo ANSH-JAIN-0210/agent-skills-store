@@ -34,6 +34,24 @@ async function main() {
   const limit = z.coerce.number().int().positive().max(2000).parse(o.limit);
   const p = resolve(v ?? ".");
   switch (cmd) {
+    case "preview-local": {
+      const { execFileSync } = await import("node:child_process");
+      if (!process.env.SKILLPROOF_CLI)
+        throw Error("Set SKILLPROOF_CLI to the installed dist/cli.js");
+      return JSON.parse(
+        execFileSync(
+          process.execPath,
+          [
+            resolve(process.env.SKILLPROOF_CLI),
+            "inspect",
+            p,
+            "--format",
+            "json",
+          ],
+          { encoding: "utf8" },
+        ),
+      );
+    }
     case "search":
       return search({ query: v, limit });
     case "list":

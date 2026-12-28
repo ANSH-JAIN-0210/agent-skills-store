@@ -1,3 +1,4 @@
+import { evaluations } from "../../packages/evaluations";
 import { pages } from "./pages";
 import helmet from "@fastify/helmet";
 import Fastify from "fastify";
@@ -60,6 +61,15 @@ export function createApi() {
   }));
   api.register(async (api) => {
     pages(api);
+    api.get<{ Params: { id: string } }>(
+      "/v1/skills/:id/evaluations",
+      async (req, res) => {
+        const row = catalog.find((x) => x.id === req.params.id);
+        return row
+          ? evaluations(row)
+          : res.code(404).send({ error: "Unknown skill" });
+      },
+    );
     api.get("/v1/categories", async () => categories);
     api.get("/v1/skills", async (req, res) => {
       const q = z

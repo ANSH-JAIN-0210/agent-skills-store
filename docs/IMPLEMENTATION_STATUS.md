@@ -24,3 +24,9 @@ GitHub refused workflow creation because the Git OAuth credential lacks the work
 - GET /health includes process-local counts, server errors, mean elapsed milliseconds and search cache statistics. Restarting the process resets these counters. The cache retains at most 256 validated queries per instance.
 - Run pnpm exec tsx scripts/load-test.ts for a local Fastify injection test with 16 concurrent callers. The Windows run completed 1,280 requests with zero errors, 957 cache hits and a p95 of 118 ms during a concurrent build. This excludes transport and cold starts. Measure real traffic separately before sizing infrastructure.
 - Run docker compose --env-file .env.example run --build --rm -e MIRROR_CHECK=1 worker on an isolated development stack. The test uses temporary table, queue and index names. It adds an obsolete row and search document, runs a second sync and checks reconciliation. For the PostgreSQL rollback check add -e POSTGRES_ONLY=1 before worker. Use dedicated development credentials. Search publication and database commit are separate operations. Retry the full job if either fails. The public API reads the deployed snapshot throughout.
+
+## SkillProof evaluation preview
+
+After human review, import a genuine public result with `pnpm exec tsx scripts/import-evaluation.ts public.json path/to/SKILL.md`. The second file must match the original catalog bytes. Review the separate skills/index/evaluations.json before committing. The API returns current and historical entries from GET /v1/skills/:id/evaluations. Compare the version and entry digest. Bundle identity is separate. Removing the index restores empty results. No installation runs a model.
+
+Use `SKILLPROOF_CLI` to point at a trusted installed SkillProof dist/cli.js for `pnpm cli preview-local ./candidate`. The browser only copies a command. Local checks passed with pnpm check, lint, test (27), build and pnpm exec playwright test (5). No simulated results have been imported.

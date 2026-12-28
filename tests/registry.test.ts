@@ -108,7 +108,15 @@ it("negotiates MCP stdio and invokes tools", async () => {
         args: ["--import", "tsx", "packages/mcp/index.ts"],
       }),
     );
-    expect((await c.listTools()).tools).toHaveLength(8);
+    expect((await c.listTools()).tools).toHaveLength(9);
+    expect(
+      JSON.stringify(
+        await c.callTool({
+          name: "get_skill_evaluations",
+          arguments: { id: "agent-orchestration" },
+        }),
+      ),
+    ).toContain("current");
     expect(
       JSON.stringify(
         await c.callTool({

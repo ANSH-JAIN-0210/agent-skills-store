@@ -48,4 +48,10 @@ for (const name of ["validate_skill", "scan_skill"])
     async ({ text }) =>
       reply(name === "scan_skill" ? scan(text) : validate(text)),
   );
+import { evaluations } from "../evaluations";
+server.registerTool(
+  "get_skill_evaluations",
+  { inputSchema: { id: z.string() } },
+  async ({ id }) => reply(evaluations(get(id))),
+);
 await server.connect(new StdioServerTransport());
